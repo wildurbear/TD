@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>TextDrop</title>
+  <meta name="description" content="Send text directly between two computers. Peer-to-peer, encrypted, nothing stored on a server.">
+  <meta name="theme-color" content="#0f1117">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ───────── Home: create or join a room ───────── -->
+  <main id="home" class="home" hidden>
+    <div class="home-card">
+      <h1 class="brand-big"><span class="brand-mark">⇄</span> TextDrop</h1>
+      <p class="tagline">Send text between two computers, straight from one browser to the other. It's encrypted in transit and nothing is stored on a server.</p>
+
+      <button id="create-btn" class="btn btn-primary btn-big" type="button">Create a room</button>
+
+      <div class="divider"><span>or join one</span></div>
+
+      <form id="join-form" class="join-form" autocomplete="off">
+        <input id="join-input" class="input mono" type="text" spellcheck="false"
+               placeholder="amber-otter-4821" aria-label="Room code or link">
+        <button class="btn" type="submit">Join</button>
+      </form>
+      <p id="join-error" class="error-text" hidden></p>
+
+      <ol class="how">
+        <li>Create a room on one computer.</li>
+        <li>Open the same link (or type the code) on the other computer.</li>
+        <li>Paste text, press <kbd>Ctrl</kbd>+<kbd>Enter</kbd>, and it shows up on the other side with a Copy button.</li>
+      </ol>
+    </div>
+  </main>
+
+  <!-- ───────── Room ───────── -->
+  <div id="room" class="room" hidden>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">⇄</span> TextDrop</div>
+
+      <button id="code-btn" class="room-code mono" type="button" title="Copy room link"></button>
+
+      <div id="status" class="status" data-state="connecting">
+        <span class="dot"></span><span id="status-text">Connecting…</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="me-btn" class="btn btn-ghost btn-small" type="button" title="Rename this device"></button>
+        <button id="clear-btn" class="btn btn-ghost btn-small" type="button" title="Clear the messages on this computer">Clear</button>
+        <button id="leave-btn" class="btn btn-ghost btn-small" type="button">Leave</button>
+      </div>
+    </header>
+
+    <section id="log" class="log" aria-live="polite">
+      <div id="empty" class="empty">
+        <p class="empty-title">Open this on the other computer</p>
+        <button id="empty-link" class="share-link mono" type="button" title="Copy link"></button>
+        <p class="empty-sub">or go to the site there and join with code <strong id="empty-code" class="mono"></strong></p>
+        <p class="empty-hint">Messages only exist in these browser tabs. Close the tab and they're gone.</p>
+      </div>
+      <ul id="messages" class="messages"></ul>
+    </section>
+
+    <footer class="composer">
+      <textarea id="input" class="input mono composer-input" rows="3" spellcheck="false"
+                placeholder="Paste command output or any text here. Ctrl+Enter sends it. You can also drop a text file here."></textarea>
+      <div class="composer-bar">
+        <label class="toggle" title="Put every incoming message on your clipboard automatically">
+          <input id="autocopy" type="checkbox"> Auto-copy incoming
+        </label>
+        <span id="composer-info" class="composer-info"></span>
+        <div class="composer-actions">
+          <button id="paste-send-btn" class="btn" type="button" title="Read your clipboard and send it">Paste &amp; send</button>
+          <button id="send-btn" class="btn btn-primary" type="button">Send <kbd>Ctrl</kbd>+<kbd>Enter</kbd></button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" hidden></div>
+  <div id="drop-overlay" class="drop-overlay" hidden>Drop a text file to load it</div>
+
+  <script src="vendor/peerjs.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
