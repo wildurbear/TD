@@ -4,7 +4,7 @@ Send text directly between two computers' browsers. Paste in command output on o
 
 Built for this loop: run commands on a computer that doesn't have Claude, drop the output to the computer that does, and send the next command back.
 
-**Live URL: https://wildurbear.github.io/TD/** (after the first deploy; see below)
+**Live URL: https://wildurbear.github.io/TD/**
 
 ## How to use it
 
@@ -20,6 +20,23 @@ Tips:
 - **Drop a text file** onto the page to load it into the box.
 - **Wrap** toggles line wrapping for wide output, and **Expand** shows a long message in full.
 - **You: …** (top right) renames this device. The other side sees that name.
+
+## Using it with an AI assistant
+
+The typical loop looks like this:
+
+1. On the computer **with** the assistant, ask it for a command and send that command through TextDrop.
+2. On the computer **without** the assistant, click **Copy**, run the command in a terminal, and copy the full output.
+3. Click **Paste & send** to send the output back. On the assistant's side, click **Copy** (or turn on **Auto-copy incoming**) and paste the output into the chat.
+
+Tips for smoother round trips:
+
+- Add `2>&1` to commands so error messages come back along with normal output.
+- On Linux you can copy output straight from the terminal without selecting it: `some-command 2>&1 | xclip -selection clipboard` (X11) or `| wl-copy` (Wayland). On macOS use `| pbcopy`, and on Windows `| clip`. Then click **Paste & send**.
+- Tell the assistant up front which OS and shell the other computer uses.
+- Don't send passwords, API tokens or private keys. Redact them from output first.
+
+If you use an AI coding agent on this repo, its instructions are in [`AGENTS.md`](AGENTS.md). That file also includes guidance for an assistant on how to give commands that work well in this relay loop.
 
 ## How it works
 
@@ -44,6 +61,6 @@ Open `http://localhost:8418` in two different browsers, or in one normal window 
 
 ## Deploy
 
-`.github/workflows/deploy.yml` publishes `public/` to GitHub Pages on every push to `main`. One-time setup: the repo has to be **public** (a free-plan requirement), and **Settings → Pages → Source** has to be set to **GitHub Actions**.
+`.github/workflows/deploy.yml` publishes `public/` to GitHub Pages on every push to `main`. Pages is already set up for this repo: it's public, and **Settings → Pages → Source** is set to **GitHub Actions**. If deploys ever start failing at the "configure-pages" step, check that setting first.
 
 After changing anything in `public/`, bump `CACHE` in `public/sw.js`, or installed copies keep serving the old version.
